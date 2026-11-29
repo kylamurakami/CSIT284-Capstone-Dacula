@@ -38,7 +38,7 @@ class FeedbackRepository {
     );
   }
 
-  // Create: Save feedback with the current anonymous user's ID.
+  // Create feedback.
   Future<void> add(FeedbackEntry entry) async {
     final user = FirebaseAuth.instance.currentUser;
 
@@ -55,7 +55,7 @@ class FeedbackRepository {
     });
   }
 
-  // Update: Edit an existing feedback document.
+  // Update feedback.
   Future<void> update(FeedbackEntry entry) async {
     final id = entry.id;
 
@@ -64,13 +64,12 @@ class FeedbackRepository {
     }
 
     await _feedbackCollection.doc(id).update({
-      'activityId': entry.activityId,
       'rating': entry.rating,
       'comment': entry.comment,
     });
   }
 
-  // Delete: Remove an existing feedback document.
+  // Delete feedback.
   Future<void> delete(FeedbackEntry entry) async {
     final id = entry.id;
 

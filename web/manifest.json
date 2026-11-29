@@ -1,11 +1,12 @@
+
 {
-    "name": "capstone_dacula",
-    "short_name": "capstone_dacula",
+    "name": "Wildcats Student Feedback",
+    "short_name": "Wildcats Feedback",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#FFFFFF",
+    "theme_color": "#701C2D",
+    "description": "An anonymous student feedback and evaluation application for CIT-U campus events.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

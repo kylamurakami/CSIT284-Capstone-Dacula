@@ -1,3 +1,4 @@
+
 import 'package:capstone_dacula/models/activity.dart';
 import 'package:capstone_dacula/models/activity_category.dart';
 
@@ -10,112 +11,122 @@ const List<ActivityCategory> availableCategories = [
 
 const List<Activity> dummyActivities = [
   Activity(
-    id: 'a1',
-    title: 'Campus Sports Festival',
-    venue: 'University Gymnasium',
-    durationLabel: '1 day',
+    id: 'citu_intramurals',
+    title: 'CIT-U Intramurals',
+    venue: 'CIT-U Campus',
+    durationLabel: 'Multi-day event',
     imageUrl: '',
     categories: ['sports', 'social'],
-    description: 'A campus event featuring sports competitions and activities.',
+    description:
+        'A university-wide sports event where Wildcats compete in different games while promoting teamwork and sportsmanship.',
     skillLevel: ActivitySkillLevel.beginner,
   ),
 
   Activity(
-    id: 'a2',
-    title: 'Technology Workshop',
-    venue: 'IT Building',
-    durationLabel: '3 hours',
-    imageUrl: '',
-    categories: ['academic', 'technology'],
-    description: 'A learning workshop where students explore technology topics.',
-    skillLevel: ActivitySkillLevel.intermediate,
-  ),
-
-  Activity(
-    id: 'a3',
-    title: 'Student Gathering',
-    venue: 'University Activity Center',
-    durationLabel: '4 hours',
+    id: 'citu_colors_day',
+    title: "Colors' Day",
+    venue: 'CIT-U Campus',
+    durationLabel: 'University celebration',
     imageUrl: '',
     categories: ['social'],
-    description: 'A gathering where students can connect and participate in activities.',
+    description:
+        'A university tradition that celebrates school spirit, student unity, and the identity of the Wildcat community.',
     skillLevel: ActivitySkillLevel.beginner,
   ),
 
   Activity(
-    id: 'a4',
-    title: 'Student Orientation',
-    venue: 'University Gymnasium',
-    durationLabel: '3 hours',
+    id: 'citu_founders_day',
+    title: "Founder's Day",
+    venue: 'CIT-U Campus',
+    durationLabel: 'University celebration',
     imageUrl: '',
     categories: ['academic', 'social'],
-    description: 'An orientation program introducing students to university policies, services, and facilities.',
+    description:
+        'A celebration honoring the university founders and their contributions to education and the CIT-U community.',
     skillLevel: ActivitySkillLevel.beginner,
   ),
 
   Activity(
-    id: 'a5',
-    title: 'Career Development Seminar',
-    venue: 'University Auditorium',
-    durationLabel: '2 hours',
+    id: 'citu_university_day',
+    title: 'University Day',
+    venue: 'CIT-U Campus',
+    durationLabel: 'University celebration',
+    imageUrl: '',
+    categories: ['academic', 'social'],
+    description:
+        'A celebration of the achievements, history, and development of Cebu Institute of Technology - University.',
+    skillLevel: ActivitySkillLevel.beginner,
+  ),
+
+  Activity(
+    id: 'citu_conferment_day',
+    title: 'Conferment Day',
+    venue: 'CIT-U Campus',
+    durationLabel: 'University celebration',
+    imageUrl: '',
+    categories: ['academic', 'social'],
+    description:
+        'An event commemorating the conferment of university status and celebrating the achievements of CIT-U.',
+    skillLevel: ActivitySkillLevel.beginner,
+  ),
+
+  Activity(
+    id: 'citu_parangal',
+    title: 'Parangal',
+    venue: 'CIT-U Campus',
+    durationLabel: 'Recognition ceremony',
     imageUrl: '',
     categories: ['academic'],
-    description: 'A seminar that helps students prepare for future careers, job interviews, and professional opportunities.',
+    description:
+        'A recognition event celebrating outstanding achievements and excellence within the CIT-U community.',
     skillLevel: ActivitySkillLevel.beginner,
   ),
 
   Activity(
-    id: 'a6',
-    title: 'Programming Competition',
-    venue: 'Computer Laboratory',
-    durationLabel: '4 hours',
+    id: 'citu_king_queen_engineers',
+    title: 'Crowning of the King and Queen of Engineers',
+    venue: 'CIT-U Campus',
+    durationLabel: 'University tradition',
+    imageUrl: '',
+    categories: ['academic', 'social'],
+    description:
+        'A traditional university event celebrating the heritage and achievements of the engineering community.',
+    skillLevel: ActivitySkillLevel.beginner,
+  ),
+
+  Activity(
+    id: 'citu_ai_symposium',
+    title: 'AI and Beyond Symposium',
+    venue: 'CIT-U Campus',
+    durationLabel: 'Symposium',
     imageUrl: '',
     categories: ['academic', 'technology'],
-    description: 'A competition where students demonstrate their programming and problem-solving skills.',
+    description:
+        'An educational event where students learn about artificial intelligence and emerging technologies.',
     skillLevel: ActivitySkillLevel.intermediate,
   ),
 
   Activity(
-    id: 'a7',
-    title: 'University Intramurals',
-    venue: 'University Gymnasium',
-    durationLabel: '3 days',
+    id: 'citu_dhtm_days',
+    title: 'DHTM Days',
+    venue: 'CIT-U Campus',
+    durationLabel: 'Department event',
     imageUrl: '',
-    categories: ['sports', 'social'],
-    description: 'A university-wide event promoting teamwork, sportsmanship, and student participation through sports.',
+    categories: ['academic', 'social'],
+    description:
+        'An event celebrating hospitality and tourism students through learning activities and competitions.',
     skillLevel: ActivitySkillLevel.beginner,
   ),
 
   Activity(
-    id: 'a8',
-    title: 'Cultural and Arts Festival',
-    venue: 'University Activity Center',
-    durationLabel: '1 day',
-    imageUrl: '',
-    categories: ['social'],
-    description: 'A celebration of student creativity through music, dance, art, and cultural performances.',
-    skillLevel: ActivitySkillLevel.beginner,
-  ),
-
-  Activity(
-    id: 'a9',
-    title: 'Cybersecurity Awareness Seminar',
-    venue: 'IT Building',
-    durationLabel: '2 hours',
+    id: 'citu_startup_bootcamp',
+    title: 'Startup Grant Fund Bootcamp',
+    venue: 'CIT-U Campus',
+    durationLabel: 'Bootcamp',
     imageUrl: '',
     categories: ['academic', 'technology'],
-    description: 'An educational seminar about online safety, data privacy, and responsible use of technology.',
-    skillLevel: ActivitySkillLevel.beginner,
-  ),
-
-  Activity(
-    id: 'a10',
-    title: 'Community Outreach Program',
-    venue: 'University Activity Center',
-    durationLabel: '1 day',
-    imageUrl: '',
-    categories: ['social', 'academic'],
-    description: 'A volunteer program that encourages students to participate in community service and social responsibility activities.',
-    skillLevel: ActivitySkillLevel.beginner,
+    description:
+        'A learning program that encourages innovation, entrepreneurship, and the development of startup ideas.',
+    skillLevel: ActivitySkillLevel.intermediate,
   ),
 ];

@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 
 import 'package:capstone_dacula/data/dummy_data.dart';
@@ -23,12 +24,19 @@ class ActivitiesScreen extends StatelessWidget {
         title: const Row(
           children: [
             Icon(
-              Icons.menu_book_rounded,
+              Icons.school_rounded,
               color: gold,
               size: 30,
             ),
             SizedBox(width: 12),
-            Text('Student Feedback'),
+            Expanded(
+              child: Text(
+                'Wildcats Student Feedback',
+                style: TextStyle(fontSize: 20),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
           ],
         ),
         bottom: const PreferredSize(
@@ -73,17 +81,40 @@ class ActivitiesScreen extends StatelessWidget {
 
                   const SizedBox(height: 32),
 
-                  Text(
-                    'Available Events',
-                    style: Theme.of(context)
-                        .textTheme
-                        .headlineMedium,
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          'Campus Events',
+                          style: Theme.of(context)
+                              .textTheme
+                              .headlineMedium,
+                        ),
+                      ),
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 8,
+                        ),
+                        decoration: BoxDecoration(
+                          color: cream,
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: Text(
+                          '${dummyActivities.length} events',
+                          style: const TextStyle(
+                            color: maroon,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
 
                   const SizedBox(height: 6),
 
                   const Text(
-                    'Select an event to submit your evaluation.',
+                    'Select a CIT-U event to share your feedback.',
                   ),
 
                   const SizedBox(height: 20),
@@ -94,13 +125,36 @@ class ActivitiesScreen extends StatelessWidget {
                   const SizedBox(height: 24),
 
                   const Center(
-                    child: Text(
-                      'Student Feedback & Evaluation System',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: Colors.grey,
-                      ),
+                    child: Column(
+                      children: [
+                        Text(
+                          'Wildcats Student Feedback',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontSize: 14,
+                            color: maroon,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        SizedBox(height: 6),
+                        Text(
+                          'Cebu Institute of Technology - University',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontSize: 12,
+                            color: Colors.grey,
+                          ),
+                        ),
+                        SizedBox(height: 4),
+                        Text(
+                          'Student Capstone Project',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontSize: 12,
+                            color: Colors.grey,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ],
@@ -167,19 +221,42 @@ class _WelcomeBanner extends StatelessWidget {
           SizedBox(height: 16),
 
           Text(
-            'Your voice matters.',
+            'CEBU INSTITUTE OF TECHNOLOGY - UNIVERSITY',
             style: TextStyle(
-              fontSize: 30,
+              color: gold,
+              fontSize: 12,
+              fontWeight: FontWeight.bold,
+              letterSpacing: 1,
+            ),
+          ),
+
+          SizedBox(height: 12),
+
+          Text(
+            'Hey, Wildcats!',
+            style: TextStyle(
+              fontSize: 32,
               fontWeight: FontWeight.bold,
               color: Colors.white,
             ),
           ),
 
-          SizedBox(height: 10),
+          SizedBox(height: 8),
 
           Text(
-            'Share your experience and help improve '
-            'future campus events.',
+            'Your voice matters.',
+            style: TextStyle(
+              fontSize: 24,
+              fontWeight: FontWeight.bold,
+              color: gold,
+            ),
+          ),
+
+          SizedBox(height: 12),
+
+          Text(
+            'Share your campus experiences and help '
+            'improve future CIT-U events.',
             style: TextStyle(
               color: Colors.white70,
               fontSize: 16,
@@ -199,7 +276,7 @@ class _WelcomeBanner extends StatelessWidget {
               SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  'Anonymous evaluations',
+                  'Anonymous student feedback',
                   style: TextStyle(
                     color: gold,
                     fontWeight: FontWeight.w600,
@@ -224,6 +301,26 @@ class _ActivityCard extends StatelessWidget {
   final Activity activity;
   final double average;
   final int count;
+
+  IconData _getEventIcon() {
+    if (activity.categories.contains('sports')) {
+      return Icons.emoji_events_outlined;
+    }
+
+    if (activity.categories.contains('technology')) {
+      return Icons.computer_rounded;
+    }
+
+    if (activity.categories.contains('academic')) {
+      return Icons.school_outlined;
+    }
+
+    if (activity.categories.contains('social')) {
+      return Icons.groups_outlined;
+    }
+
+    return Icons.event_note_rounded;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -251,8 +348,8 @@ class _ActivityCard extends StatelessWidget {
                   color: cream,
                   borderRadius: BorderRadius.circular(12),
                 ),
-                child: const Icon(
-                  Icons.event_note_rounded,
+                child: Icon(
+                  _getEventIcon(),
                   color: maroon,
                   size: 32,
                 ),
