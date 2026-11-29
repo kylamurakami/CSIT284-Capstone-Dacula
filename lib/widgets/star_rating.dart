@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-/// Read-only when [onChanged] is null (supports half stars for averages),
-/// tappable when [onChanged] is provided (whole stars, 1-5).
 class StarRating extends StatelessWidget {
   const StarRating({
     super.key,
@@ -14,27 +12,59 @@ class StarRating extends StatelessWidget {
   final double size;
   final ValueChanged<int>? onChanged;
 
-  static const Color _starColor = Color(0xFFFFC107);
+  static const Color _starColor = Color(0xFFE9B949);
 
   IconData _iconFor(int index) {
-    if (rating >= index + 1) return Icons.star;
-    if (rating >= index + 0.5) return Icons.star_half;
-    return Icons.star_border;
+    if (rating >= index + 1) {
+      return Icons.star_rounded;
+    }
+
+    if (rating >= index + 0.5) {
+      return Icons.star_half_rounded;
+    }
+
+    return Icons.star_outline_rounded;
   }
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: List.generate(5, (i) {
-        final icon = Icon(_iconFor(i), size: size, color: _starColor);
-        if (onChanged == null) return icon;
-        return IconButton(
-          onPressed: () => onChanged!(i + 1),
-          icon: icon,
-          tooltip: '${i + 1} star${i == 0 ? '' : 's'}',
-        );
-      }),
+    return FittedBox(
+      fit: BoxFit.scaleDown,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: List.generate(5, (index) {
+          final icon = Icon(
+            _iconFor(index),
+            size: size,
+            color: _starColor,
+          );
+
+          // Read-only stars
+          if (onChanged == null) {
+            return Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: 2,
+              ),
+              child: icon,
+            );
+          }
+
+          // Selectable stars
+          return IconButton(
+            onPressed: () {
+              onChanged!(index + 1);
+            },
+            icon: icon,
+            padding: const EdgeInsets.all(4),
+            constraints: const BoxConstraints(
+              minWidth: 48,
+              minHeight: 48,
+            ),
+            tooltip:
+                '${index + 1} star${index == 0 ? '' : 's'}',
+          );
+        }),
+      ),
     );
   }
 }

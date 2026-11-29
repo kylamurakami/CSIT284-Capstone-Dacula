@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
@@ -7,11 +6,17 @@ import 'package:capstone_dacula/models/activity.dart';
 import 'package:capstone_dacula/models/feedback_entry.dart';
 import 'package:capstone_dacula/screens/evaluation_form_screen.dart';
 import 'package:capstone_dacula/services/feedback_repository.dart';
-import 'package:capstone_dacula/widgets/activity_image.dart';
 import 'package:capstone_dacula/widgets/star_rating.dart';
 
+const Color maroon = Color(0xFF701C2D);
+const Color gold = Color(0xFFE9B949);
+const Color cream = Color(0xFFFAF4E4);
+
 class ActivityDetailScreen extends StatelessWidget {
-  const ActivityDetailScreen({super.key, required this.activity});
+  const ActivityDetailScreen({
+    super.key,
+    required this.activity,
+  });
 
   final Activity activity;
 
@@ -22,17 +27,19 @@ class ActivityDetailScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(activity.title, overflow: TextOverflow.ellipsis),
-      ),
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => Navigator.of(context).push(
-          MaterialPageRoute(
-            builder: (_) => EvaluationFormScreen(activity: activity),
+        title: const Text('Student Feedback'),
+        bottom: const PreferredSize(
+          preferredSize: Size.fromHeight(3),
+          child: ColoredBox(
+            color: gold,
+            child: SizedBox(
+              height: 3,
+              width: double.infinity,
+            ),
           ),
         ),
-        icon: const Icon(Icons.rate_review_outlined),
-        label: const Text('Rate this event'),
       ),
+
       body: StreamBuilder<List<FeedbackEntry>>(
         stream: repo.watchForActivity(activity.id),
         builder: (context, snapshot) {
@@ -42,7 +49,8 @@ class ActivityDetailScreen extends StatelessWidget {
             );
           }
 
-          if (snapshot.connectionState == ConnectionState.waiting) {
+          if (snapshot.connectionState ==
+              ConnectionState.waiting) {
             return const Center(
               child: CircularProgressIndicator(),
             );
@@ -58,93 +66,239 @@ class ActivityDetailScreen extends StatelessWidget {
           final average =
               entries.isEmpty ? 0.0 : total / entries.length;
 
-          return ListView(
-            padding: const EdgeInsets.only(bottom: 96),
-            children: [
-              ActivityImage(
-                url: activity.imageUrl,
-                height: 200,
+          return Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(
+                maxWidth: 850,
               ),
-              Padding(
-                padding: const EdgeInsets.all(16),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Wrap(
-                      spacing: 8,
+              child: ListView(
+                padding: const EdgeInsets.all(24),
+                children: [
+                  // Event information
+                  Container(
+                    padding: const EdgeInsets.all(24),
+                    decoration: BoxDecoration(
+                      color: maroon,
+                      borderRadius: BorderRadius.circular(16),
+                      border: const Border(
+                        bottom: BorderSide(
+                          color: gold,
+                          width: 5,
+                        ),
+                      ),
+                    ),
+                    child: Column(
+                      crossAxisAlignment:
+                          CrossAxisAlignment.start,
                       children: [
-                        for (final id in activity.categories)
-                          Chip(
-                            label: Text(_categoryTitle(id)),
-                            visualDensity: VisualDensity.compact,
+                        const Icon(
+                          Icons.event_note_rounded,
+                          color: gold,
+                          size: 42,
+                        ),
+
+                        const SizedBox(height: 16),
+
+                        Text(
+                          activity.title,
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 28,
+                            fontWeight: FontWeight.bold,
                           ),
+                        ),
+
+                        const SizedBox(height: 12),
+
+                        Text(
+                          activity.description,
+                          style: const TextStyle(
+                            color: Colors.white70,
+                            fontSize: 15,
+                            height: 1.5,
+                          ),
+                        ),
                       ],
                     ),
-                    const SizedBox(height: 8),
-                    Text(
-                      activity.description,
-                      style: text.bodyLarge,
+                  ),
+
+                  const SizedBox(height: 20),
+
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 6,
+                    children: [
+                      for (final id in activity.categories)
+                        Chip(
+                          label: Text(_categoryTitle(id)),
+                        ),
+                    ],
+                  ),
+
+                  const SizedBox(height: 16),
+
+                  _InfoRow(
+                    icon: Icons.location_on_outlined,
+                    label: 'Venue',
+                    value: activity.venue,
+                  ),
+
+                  _InfoRow(
+                    icon: Icons.schedule_outlined,
+                    label: 'Duration',
+                    value: activity.durationLabel,
+                  ),
+
+                  _InfoRow(
+                    icon: Icons.school_outlined,
+                    label: 'Skill level',
+                    value: activity.skillLevel.label,
+                  ),
+
+                  const SizedBox(height: 24),
+
+                  // Average rating section
+                  Container(
+                    padding: const EdgeInsets.all(28),
+                    decoration: BoxDecoration(
+                      color: cream,
+                      borderRadius: BorderRadius.circular(16),
+                      border: Border.all(
+                        color: gold.withValues(alpha: 0.5),
+                      ),
                     ),
-                    const SizedBox(height: 8),
-                    Text(
-                      '${activity.venue} • ${activity.durationLabel} • '
-                      '${activity.skillLevel.label}',
-                      style: text.bodySmall,
-                    ),
-                    const Divider(height: 32),
-                    Text(
-                      'Average rating',
-                      style: text.titleMedium,
-                    ),
-                    const SizedBox(height: 8),
-                    Row(
+                    child: Column(
                       children: [
                         Text(
-                          entries.isEmpty
-                              ? '–'
-                              : average.toStringAsFixed(1),
-                          style: text.displaySmall,
+                          'Average Rating',
+                          style: text.titleLarge,
                         ),
-                        const SizedBox(width: 12),
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            StarRating(
-                              rating: average,
-                              size: 24,
-                            ),
-                            Text(
-                              '${entries.length} response'
-                              '${entries.length == 1 ? '' : 's'}',
-                            ),
-                          ],
+
+                        const SizedBox(height: 16),
+
+                        Text(
+                          entries.isEmpty
+                              ? '—'
+                              : average.toStringAsFixed(1),
+                          style: const TextStyle(
+                            color: maroon,
+                            fontSize: 64,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+
+                        const Text(
+                          'out of 5',
+                          style: TextStyle(
+                            color: maroon,
+                            fontSize: 16,
+                          ),
+                        ),
+
+                        const SizedBox(height: 16),
+
+                        StarRating(
+                          rating: average,
+                          size: 36,
+                        ),
+
+                        const SizedBox(height: 12),
+
+                        Text(
+                          entries.isEmpty
+                              ? 'No evaluations submitted yet'
+                              : 'Based on ${entries.length} '
+                                  'evaluation'
+                                  '${entries.length == 1 ? '' : 's'}',
+                          textAlign: TextAlign.center,
                         ),
                       ],
                     ),
-                    const Divider(height: 32),
-                    Text(
-                      'Comments',
-                      style: text.titleMedium,
+                  ),
+
+                  const SizedBox(height: 24),
+
+                  FilledButton.icon(
+                    onPressed: () {
+                      Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (_) =>
+                              EvaluationFormScreen(
+                            activity: activity,
+                          ),
+                        ),
+                      );
+                    },
+                    icon: const Icon(
+                      Icons.rate_review_outlined,
                     ),
-                  ],
-                ),
+                    label: const Text('Rate This Event'),
+                  ),
+
+                  const SizedBox(height: 32),
+
+                  const Divider(),
+
+                  const SizedBox(height: 16),
+
+                  Text(
+                    'Student Comments',
+                    style: text.headlineSmall,
+                  ),
+
+                  const SizedBox(height: 6),
+
+                  const Text(
+                    'Feedback submitted anonymously.',
+                  ),
+
+                  const SizedBox(height: 16),
+
+                  if (entries.isEmpty)
+                    Container(
+                      padding: const EdgeInsets.all(24),
+                      decoration: BoxDecoration(
+                        color: Colors.grey.shade50,
+                        borderRadius:
+                            BorderRadius.circular(12),
+                      ),
+                      child: const Column(
+                        children: [
+                          Icon(
+                            Icons.chat_bubble_outline,
+                            size: 36,
+                            color: Colors.grey,
+                          ),
+                          SizedBox(height: 12),
+                          Text('No feedback yet.'),
+                        ],
+                      ),
+                    ),
+
+                  for (final entry in entries)
+                    _FeedbackTile(
+                      entry: entry,
+                      onEdit: () =>
+                          _editFeedback(context, entry),
+                      onDelete: () =>
+                          _deleteFeedback(context, entry),
+                    ),
+                ],
               ),
-              if (entries.isEmpty)
-                const Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 16),
-                  child: Text('No feedback yet.'),
-                ),
-              for (final entry in entries)
-                _FeedbackTile(
-                  entry: entry,
-                  onEdit: () => _editFeedback(context, entry),
-                  onDelete: () => _deleteFeedback(context, entry),
-                ),
-            ],
+            ),
           );
         },
       ),
     );
+  }
+
+  String _categoryTitle(String id) {
+    for (final category in availableCategories) {
+      if (category.id == id) {
+        return category.title;
+      }
+    }
+    return id;
   }
 
   Future<void> _editFeedback(
@@ -180,11 +334,13 @@ class ActivityDetailScreen extends StatelessWidget {
         ),
         actions: [
           TextButton(
-            onPressed: () => Navigator.pop(dialogContext, false),
+            onPressed: () =>
+                Navigator.pop(dialogContext, false),
             child: const Text('Cancel'),
           ),
           FilledButton(
-            onPressed: () => Navigator.pop(dialogContext, true),
+            onPressed: () =>
+                Navigator.pop(dialogContext, true),
             child: const Text('Delete'),
           ),
         ],
@@ -213,14 +369,45 @@ class ActivityDetailScreen extends StatelessWidget {
       );
     }
   }
-
-  String _categoryTitle(String id) =>
-      availableCategories.firstWhere((c) => c.id == id).title;
 }
 
-// Separate stateful dialog to manage the text controller safely.
+class _InfoRow extends StatelessWidget {
+  const _InfoRow({
+    required this.icon,
+    required this.label,
+    required this.value,
+  });
+
+  final IconData icon;
+  final String label;
+  final String value;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 14),
+      child: Row(
+        children: [
+          Icon(icon, color: maroon, size: 22),
+
+          const SizedBox(width: 12),
+
+          Expanded(
+            child: Text(
+              '$label: $value',
+              style: const TextStyle(fontSize: 14),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class _EditFeedbackDialog extends StatefulWidget {
-  const _EditFeedbackDialog({required this.entry});
+  const _EditFeedbackDialog({
+    required this.entry,
+  });
 
   final FeedbackEntry entry;
 
@@ -229,7 +416,8 @@ class _EditFeedbackDialog extends StatefulWidget {
       _EditFeedbackDialogState();
 }
 
-class _EditFeedbackDialogState extends State<_EditFeedbackDialog> {
+class _EditFeedbackDialogState
+    extends State<_EditFeedbackDialog> {
   late final TextEditingController _commentController;
   late int _rating;
 
@@ -288,31 +476,44 @@ class _EditFeedbackDialogState extends State<_EditFeedbackDialog> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: const Text('Edit your feedback'),
+      backgroundColor: Colors.white,
+      title: const Text(
+        'Edit Your Feedback',
+        style: TextStyle(
+          color: maroon,
+          fontWeight: FontWeight.bold,
+        ),
+      ),
+
       content: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             StarRating(
               rating: _rating.toDouble(),
-              size: 36,
-              onChanged: (value) {
-                setState(() => _rating = value);
-              },
+              size: 32,
+              onChanged: _isSaving
+                  ? null
+                  : (value) {
+                      setState(() => _rating = value);
+                    },
             ),
+
             const SizedBox(height: 20),
+
             TextField(
               controller: _commentController,
               maxLines: 4,
               maxLength: 300,
+              enabled: !_isSaving,
               decoration: const InputDecoration(
                 labelText: 'Comments (optional)',
-                border: OutlineInputBorder(),
               ),
             ),
           ],
         ),
       ),
+
       actions: [
         TextButton(
           onPressed: _isSaving
@@ -320,6 +521,7 @@ class _EditFeedbackDialogState extends State<_EditFeedbackDialog> {
               : () => Navigator.of(context).pop(false),
           child: const Text('Cancel'),
         ),
+
         FilledButton(
           onPressed: _isSaving ? null : _save,
           child: _isSaving
@@ -327,10 +529,11 @@ class _EditFeedbackDialogState extends State<_EditFeedbackDialog> {
                   height: 18,
                   width: 18,
                   child: CircularProgressIndicator(
+                    color: Colors.white,
                     strokeWidth: 2,
                   ),
                 )
-              : const Text('Save'),
+              : const Text('Save Changes'),
         ),
       ],
     );
@@ -350,38 +553,88 @@ class _FeedbackTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final currentUserId = FirebaseAuth.instance.currentUser?.uid;
+    final currentUserId =
+        FirebaseAuth.instance.currentUser?.uid;
 
     final isOwner =
-        currentUserId != null && entry.userId == currentUserId;
+        currentUserId != null &&
+        entry.userId == currentUserId;
 
-    return ListTile(
-      title: Text(
-        entry.comment.isEmpty
-            ? 'No comment provided.'
-            : entry.comment,
-      ),
-      subtitle: StarRating(
-        rating: entry.rating.toDouble(),
-        size: 14,
-      ),
-      trailing: isOwner
-          ? Row(
-              mainAxisSize: MainAxisSize.min,
+    return Card(
+      margin: const EdgeInsets.only(bottom: 12),
+      child: Padding(
+        padding: const EdgeInsets.all(18),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
               children: [
-                IconButton(
-                  tooltip: 'Edit feedback',
-                  onPressed: onEdit,
-                  icon: const Icon(Icons.edit_outlined),
+                const CircleAvatar(
+                  backgroundColor: cream,
+                  child: Icon(
+                    Icons.person_outline,
+                    color: maroon,
+                  ),
                 ),
-                IconButton(
-                  tooltip: 'Delete feedback',
-                  onPressed: onDelete,
-                  icon: const Icon(Icons.delete_outline),
+
+                const SizedBox(width: 12),
+
+                Expanded(
+                  child: Text(
+                    isOwner
+                        ? 'Your Feedback'
+                        : 'Anonymous Student',
+                    style: const TextStyle(
+                      color: maroon,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
                 ),
+
+                if (isOwner)
+                  PopupMenuButton<String>(
+                    onSelected: (value) {
+                      if (value == 'edit') {
+                        onEdit();
+                      } else if (value == 'delete') {
+                        onDelete();
+                      }
+                    },
+                    itemBuilder: (context) => const [
+                      PopupMenuItem(
+                        value: 'edit',
+                        child: Text('Edit feedback'),
+                      ),
+                      PopupMenuItem(
+                        value: 'delete',
+                        child: Text('Delete feedback'),
+                      ),
+                    ],
+                  ),
               ],
-            )
-          : null,
+            ),
+
+            const SizedBox(height: 12),
+
+            StarRating(
+              rating: entry.rating.toDouble(),
+              size: 20,
+            ),
+
+            const SizedBox(height: 12),
+
+            Text(
+              entry.comment.isEmpty
+                  ? 'No comment provided.'
+                  : entry.comment,
+              style: const TextStyle(
+                fontSize: 14,
+                height: 1.5,
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
