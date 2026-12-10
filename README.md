@@ -29,7 +29,7 @@ The application uses Flutter for the frontend and Firebase for backend services,
 | Developer | Kyle Dacula |
 | University | Cebu Institute of Technology – University |
 | Course | CSIT284 |
-| Section | [Insert Section] |
+| Section | G01|
 | Workstation | 39 |
 | Academic Year | 2026–2027 |
 
